@@ -159,7 +159,13 @@
       <div><h3>Run the miner</h3><p>Your computer searches for a number that solves the current puzzle. Each solution is valid only for your address, so nobody can steal it.</p></div>
       <div><h3>Claim your reward</h3><p>The miner sends the solution to the contract, which mints the block reward to you and sets a new puzzle.</p></div>
     </div>
-    <p style="margin-top:22px">The EsperCoin miner runs on the GPU of Apple Silicon Macs. <span id="minerLink">Download link coming soon.</span> Any EIP-918 compatible miner pointed at the contract address above also works.</p>
+    <p style="margin-top:22px">The EsperCoin miner runs on the GPU of Apple Silicon Macs (M1 or newer). It is free and open source; setup takes three commands.</p>
+    <div class="buttons"><a class="btn primary" href="https://github.com/proc/espercoin-miner#mine-esper-on-a-mac" target="_blank" rel="noopener">Get the miner on GitHub</a></div>
+    <pre>git clone https://github.com/proc/espercoin-miner.git
+cd espercoin-miner &amp;&amp; npm install
+npm run setup    # store your mining wallet's key, encrypted
+npm run mine</pre>
+    <p class="sub" style="font-size:15px">Any EIP-918 compatible miner pointed at the contract address above also works.</p>
   </section>
 
   <section id="risks">
@@ -177,7 +183,7 @@
   </section>
 
   <footer>
-    EsperCoin (ESPER) &middot; Contract <code id="footAddr"></code> on Base
+    EsperCoin (ESPER) &middot; Contract <code id="footAddr"></code> on Base &middot; <a href="https://github.com/proc/espercoin-miner">Source code</a>
   </footer>
 </div>
 <div class="toast" id="toast"></div>
