@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>EsperCoin (ESPER)</title>
+  <defs>
+    <radialGradient id="face" cx="35%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#9d6bff"/>
+      <stop offset="0.55" stop-color="#6b3fd4"/>
+      <stop offset="1" stop-color="#2a1170"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e4d4ff"/>
+      <stop offset="0.5" stop-color="#9b74f0"/>
+      <stop offset="1" stop-color="#4a24a8"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e2d6ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- coin -->
+  <circle cx="256" cy="256" r="248" fill="url(#rim)"/>
+  <circle cx="256" cy="256" r="226" fill="url(#face)"/>
+  <circle cx="256" cy="256" r="202" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="4"/>
+
+  <!-- E, built from a spine and three bars; the middle bar is shorter -->
+  <g fill="#ffffff" transform="translate(-22 0)">
+    <rect x="160" y="140" width="56" height="232" rx="14"/>
+    <rect x="160" y="140" width="190" height="52" rx="14"/>
+    <rect x="160" y="230" width="150" height="52" rx="14"/>
+    <rect x="160" y="320" width="190" height="52" rx="14"/>
+  </g>
+
+  <!-- spark: the "esper" (psychic) flash -->
+  <path d="M370 196 L380 232 L416 242 L380 252 L370 288 L360 252 L324 242 L360 232 Z"
+        fill="#ffffff" transform="translate(-22 0) translate(6 -26) scale(0.9) translate(40 26)"/>
+</svg>

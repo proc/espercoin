@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EsperCoin (ESPER)</title>
+<meta name="description" content="EsperCoin (ESPER) is a mineable token on Base. No premine, no owner: every ESPER is created by proof-of-work mining.">
+<meta property="og:title" content="EsperCoin (ESPER)">
+<meta property="og:description" content="A coin you can only mine. Proof-of-work on Base.">
+<meta property="og:image" content="esper-1024.png">
+<link rel="icon" type="image/svg+xml" href="esper.svg">
+<style>
+  :root {
+    --bg:#f6f4fb; --bg2:#ece7f8; --card:#ffffff; --line:#e1dcef; --text:#1c1730; --dim:#6b6385;
+    --accent:#6b3fd4; --accent2:#8b5cf6; --on-accent:#ffffff; --ok:#1a7f4b; --warnbg:#fff6e5; --warnline:#f0d9a8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#0e0b1a; --bg2:#151027; --card:#19142b; --line:#2c2447; --text:#ece8f7; --dim:#9a90b8;
+      --accent:#9d6bff; --accent2:#b48cff; --on-accent:#140c2e; --ok:#5fd39a; --warnbg:#231b10; --warnline:#4a3a1c;
+    }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 system-ui, -apple-system, sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 16px; }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  nav .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:19px; text-decoration:none; color:var(--text); }
+  nav .brand img { width:34px; height:34px; }
+  nav .links { display:flex; gap:20px; font-size:15px; }
+  nav .links a { color:var(--dim); text-decoration:none; }
+  nav .links a:hover { color:var(--text); }
+
+  .hero { display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:center; padding:48px 0 56px; }
+  .hero h1 { font-size:clamp(40px, 7vw, 64px); line-height:1.05; margin:0 0 16px; letter-spacing:-0.02em; }
+  .hero h1 span { color:var(--accent); }
+  .hero p.lead { font-size:20px; color:var(--dim); margin:0 0 28px; max-width:520px; }
+  .hero .art { display:flex; justify-content:center; }
+  .hero .art img { width:min(320px, 70vw); filter:drop-shadow(0 24px 48px rgba(107,63,212,.35)); }
+  .buttons { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:13px 20px; border-radius:12px; font:inherit; font-weight:600; font-size:16px;
+         text-decoration:none; cursor:pointer; border:1px solid var(--line); background:var(--card); color:var(--text); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .btn:hover { filter:brightness(1.07); }
+
+  .address { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; display:flex; flex-wrap:wrap;
+             align-items:center; gap:12px 16px; justify-content:space-between; }
+  .address .label { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); font-weight:600; }
+  .address code { font:15px ui-monospace, Menlo, monospace; word-break:break-all; }
+  .address .btn { padding:9px 14px; font-size:14px; }
+
+  section { padding:56px 0 8px; }
+  h2 { font-size:30px; margin:0 0 8px; letter-spacing:-0.01em; }
+  .sub { color:var(--dim); margin:0 0 24px; }
+
+  .stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .stat .v { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .stat .k { color:var(--dim); font-size:14px; }
+  .live { font-size:13px; color:var(--dim); margin-top:10px; }
+  .live b { color:var(--ok); }
+
+  .facts { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .facts td { padding:13px 18px; border-top:1px solid var(--line); vertical-align:top; }
+  .facts tr:first-child td { border-top:0; }
+  .facts td:first-child { color:var(--dim); width:38%; }
+
+  .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; counter-reset:s; }
+  .steps div { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .steps div::before { counter-increment:s; content:counter(s); display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%;
+                       background:var(--accent); color:var(--on-accent); font-weight:700; margin-bottom:10px; }
+  .steps h3 { margin:0 0 6px; font-size:18px; }
+  .steps p { margin:0; color:var(--dim); font-size:15px; }
+  pre { background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow-x:auto; font:14px ui-monospace, Menlo, monospace; }
+
+  .warn { background:var(--warnbg); border:1px solid var(--warnline); border-radius:14px; padding:18px 20px; font-size:15px; }
+  .warn ul { margin:8px 0 0; padding-left:20px; }
+  footer { padding:48px 0; color:var(--dim); font-size:14px; border-top:1px solid var(--line); margin-top:56px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--text); color:var(--bg); padding:10px 16px;
+           border-radius:10px; font-size:14px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.show { opacity:1; }
+
+  @media (max-width:760px) {
+    nav .links { display:none; }
+    .hero { grid-template-columns:1fr; padding-top:16px; gap:24px; }
+    .hero .art { order:-1; }
+    .hero .art img { width:180px; }
+    .stats { grid-template-columns:repeat(2, 1fr); }
+    .steps { grid-template-columns:1fr; }
+    .facts td:first-child { width:45%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="esper.svg" alt="">EsperCoin</a>
+    <div class="links"><a href="#stats">Stats</a><a href="#about">About</a><a href="#mine">Mine</a><a href="#risks">Risks</a></div>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <h1>A coin you can only <span>mine</span>.</h1>
+      <p class="lead">EsperCoin (ESPER) is a proof-of-work token on Base. Nobody minted it in advance and nobody controls it: every ESPER in existence was earned by mining.</p>
+      <div class="buttons">
+        <a class="btn primary" id="buy" target="_blank" rel="noopener">Trade on Uniswap</a>
+        <a class="btn" href="#mine">Start mining</a>
+        <button class="btn" id="addToken">Add to MetaMask</button>
+      </div>
+    </div>
+    <div class="art"><img src="esper.svg" alt="EsperCoin logo"></div>
+  </div>
+
+  <div class="address">
+    <div>
+      <div class="label">Official ESPER contract on Base</div>
+      <code id="addr"></code>
+    </div>
+    <div class="buttons">
+      <button class="btn" id="copy">Copy address</button>
+      <a class="btn" id="scan" target="_blank" rel="noopener">BaseScan</a>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:10px;font-size:14px">This is the only official address. Anyone can create a token called ESPER, so always check the address before you trade.</p>
+
+  <section id="stats">
+    <h2>Live from the blockchain</h2>
+    <p class="sub">Read directly from the ESPER contract on Base.</p>
+    <div class="stats">
+      <div class="stat"><div class="v" id="sSupply">–</div><div class="k">ESPER mined so far</div></div>
+      <div class="stat"><div class="v" id="sPct">–</div><div class="k">of the 21M maximum</div></div>
+      <div class="stat"><div class="v" id="sSolutions">–</div><div class="k">blocks solved</div></div>
+      <div class="stat"><div class="v" id="sReward">–</div><div class="k">ESPER reward per block</div></div>
+    </div>
+    <div class="live" id="live">Loading…</div>
+  </section>
+
+  <section id="about">
+    <h2>How ESPER works</h2>
+    <p class="sub">Bitcoin's rules, as a token on Base. The contract is fixed: these rules can never be changed, by anyone.</p>
+    <table class="facts">
+      <tr><td>Network</td><td>Base (an Ethereum layer 2, fees of a fraction of a cent)</td></tr>
+      <tr><td>Maximum supply</td><td>21,000,000 ESPER</td></tr>
+      <tr><td>Supply at launch</td><td>0. No premine, no team allocation, no presale</td></tr>
+      <tr><td>Block reward</td><td>50 ESPER, halving every 210,000 blocks</td></tr>
+      <tr><td>Target pace</td><td>One block every 10 minutes; difficulty adjusts every 144 blocks</td></tr>
+      <tr><td>Proof of work</td><td>Keccak-256, following the EIP-918 mineable token standard</td></tr>
+      <tr><td>Owner / admin</td><td>None. No pause, no blocklist, no upgrades, no special minting</td></tr>
+      <tr><td>Standard</td><td>ERC-20, works with any Base wallet and exchange</td></tr>
+    </table>
+  </section>
+
+  <section id="mine">
+    <h2>Mine ESPER</h2>
+    <p class="sub">Mining is open to everyone. Your reward goes straight to your own wallet.</p>
+    <div class="steps">
+      <div><h3>Get a wallet on Base</h3><p>Use a fresh wallet just for mining, with a little ETH on Base to pay for claims (each costs a fraction of a cent).</p></div>
+      <div><h3>Run the miner</h3><p>Your computer searches for a number that solves the current puzzle. Each solution is valid only for your address, so nobody can steal it.</p></div>
+      <div><h3>Claim your reward</h3><p>The miner sends the solution to the contract, which mints the block reward to you and sets a new puzzle.</p></div>
+    </div>
+    <p style="margin-top:22px">The EsperCoin miner runs on the GPU of Apple Silicon Macs. <span id="minerLink">Download link coming soon.</span> Any EIP-918 compatible miner pointed at the contract address above also works.</p>
+  </section>
+
+  <section id="risks">
+    <h2>Before you buy or mine</h2>
+    <div class="warn">
+      <b>ESPER is an experiment, not an investment product.</b>
+      <ul>
+        <li>ESPER may never be worth anything, and its price can fall to zero.</li>
+        <li>The token logic uses audited OpenZeppelin code; the mining logic has not had an independent security review.</li>
+        <li>Early miners, including the creator, mined at low difficulty before anyone else knew about it.</li>
+        <li>Mining costs gas and electricity whether or not ESPER has value.</li>
+        <li>Nothing on this site is financial advice. Only use money you can afford to lose.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    EsperCoin (ESPER) &middot; Contract <code id="footAddr"></code> on Base
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const TOKEN = "0x6932d4ceE6E6BA57b36A25B3cba3Cd000765A758";
+  const RPC = "https://mainnet.base.org";
+  const $ = (id) => document.getElementById(id);
+
+  $("addr").textContent = TOKEN;
+  $("footAddr").textContent = TOKEN;
+  $("scan").href = "https://basescan.org/token/" + TOKEN;
+  $("buy").href = "https://app.uniswap.org/swap?chain=base&inputCurrency=ETH&outputCurrency=" + TOKEN;
+
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(t.timer); t.timer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(TOKEN); toast("Address copied"); }
+    catch { toast("Select the address and copy it manually"); }
+  };
+
+  $("addToken").onclick = async () => {
+    if (!window.ethereum) return toast("Open this page in a browser with MetaMask installed");
+    try {
+      try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] }); }
+      catch (e) {
+        if (e.code !== 4902) throw e;
+        await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: "0x2105", chainName: "Base",
+          nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: [RPC], blockExplorerUrls: ["https://basescan.org"] }] });
+      }
+      const image = new URL("esper-256.png", location.href).href;
+      const ok = await window.ethereum.request({ method: "wallet_watchAsset",
+        params: { type: "ERC20", options: { address: TOKEN, symbol: "ESPER", decimals: 18, image } } });
+      toast(ok ? "ESPER added to MetaMask" : "MetaMask did not add ESPER");
+    } catch (e) { toast(e.code === 4001 ? "Cancelled in MetaMask" : "MetaMask: " + (e.message || e)); }
+  };
+
+  async function call(data) {
+    const res = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: TOKEN, data }, "latest"] }) });
+    const json = await res.json();
+    if (json.error) throw new Error(json.error.message);
+    return BigInt(json.result);
+  }
+  const fmt = (n, d = 0) => n.toLocaleString("en-US", { maximumFractionDigits: d });
+
+  async function refresh() {
+    try {
+      const [supply, solutions, reward] = await Promise.all([call("0x18160ddd"), call("0x829965cc"), call("0x490203a7")]);
+      const esper = Number(supply / 10n ** 15n) / 1000;
+      $("sSupply").textContent = fmt(esper);
+      $("sPct").textContent = (esper / 21e6 * 100).toFixed(esper / 21e6 < 0.0001 ? 5 : 3) + "%";
+      $("sSolutions").textContent = fmt(Number(solutions));
+      $("sReward").textContent = fmt(Number(reward / 10n ** 15n) / 1000, 3);
+      $("live").innerHTML = "<b>●</b> Live &middot; updated " + new Date().toLocaleTimeString();
+    } catch (e) {
+      $("live").textContent = "Could not reach Base right now. Stats will retry shortly.";
+    }
+  }
+  refresh();
+  setInterval(refresh, 15000);
+</script>
+</body>
+</html>
